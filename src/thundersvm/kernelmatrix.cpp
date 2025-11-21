@@ -63,22 +63,25 @@ void CSR_DenseCSR(size_t m,size_t n,vector<kernel_type> &csr_val,vector<int> &cs
     long long total_dense=m*n;
 
     double ratio;
-    for (int i = 0; i < n; ++i)
-    {
+    if(m>100000 || n>500){
+        
+        for (int i = 0; i < n; ++i)
+        {
 
-        total_csr+=col_num[col_indices[i]];
-        total_dense-=m;
+            total_csr+=col_num[col_indices[i]];
+            total_dense-=m;
 
-        row_sum_num+=m;
+            row_sum_num+=m;
 
-        ratio = 1.0l*total_csr/row_sum_num;
+            ratio = 1.0l*total_csr/row_sum_num;
 
-        if (ratio > 0.05 || 1.0l*col_num[col_indices[i]]/m > 0.5 ||total_csr * 4 > total_dense){
-            break;
+            if (ratio > 0.05 || 1.0l*col_num[col_indices[i]]/m > 0.5 ||total_csr * 4 > total_dense){
+                break;
+            }
+
+            densecolnum--;
+            densefg[col_indices[i]]= false;
         }
-
-        densecolnum--;
-        densefg[col_indices[i]]= false;
     }
 
 
